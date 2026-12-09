@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리들의 58장 컬렉션</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans KR', sans-serif; background-color: #fafafa; color: #18181b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-zinc-900 text-white rounded-xl flex items-center justify-center font-bold">58</div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-zinc-900 leading-none">우리들의 58장 컬렉션</h1>
+                    <p class="text-xs text-zinc-500 mt-1">51 / 58 장 등록됨</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </main>
+    <div id="lb" class="fixed inset-0 z-50 hidden bg-black/95 text-white flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between p-4">
+            <span id="lb-cnt" class="px-3 py-1 bg-white/15 rounded-full text-xs font-semibold"></span>
+            <p id="lb-cap" class="text-sm text-zinc-200 truncate px-2"></p>
+            <button onclick="closeLb()" class="px-3 py-1.5 bg-white/15 rounded-xl text-xs font-bold">닫기 ✕</button>
+        </div>
+        <div class="relative flex-1 flex items-center justify-center p-4" onclick="if(event.target===this)closeLb()">
+            <button onclick="navLb(-1)" class="absolute left-3 p-3 bg-white/15 rounded-full text-white text-lg">‹</button>
+            <img id="lb-img" src="" class="max-h-[80vh] max-w-[90vw] object-contain rounded-lg">
+            <button onclick="navLb(1)" class="absolute right-3 p-3 bg-white/15 rounded-full text-white text-lg">›</button>
+        </div>
+        <div class="h-8"></div>
+    </div>
+    <script>
+        const slots = [{"index":1,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/Screenshot_20261202_184449_Samsung%20Browser.jpg","caption":""},{"index":2,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/Screenshot_20261202_192707_Google.jpg","caption":""},{"index":3,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/%EC%9D%B4%EB%8F%84%EC%9B%90_%ED%94%84%EB%A1%9C%ED%95%84%EC%86%8C%EA%B0%9C%EC%84%9C_1080x1620-1.png","caption":""},{"index":4,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795926790210.png","caption":""},{"index":5,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795926885511.png","caption":""},{"index":6,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927177067.png","caption":""},{"index":7,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927392781.png","caption":""},{"index":8,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927512419.png","caption":""},{"index":9,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927617037.png","caption":""},{"index":10,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927793939.png","caption":""},{"index":11,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1795927995181.png","caption":""},{"index":12,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1796084265467.png","caption":""},{"index":13,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1796084442701.png","caption":""},{"index":14,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1796084603939.png","caption":""},{"index":15,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1796084706856.png","caption":""},{"index":16,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/1796084879948.png","caption":""},{"index":17,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/7dcd5a97-5d57-409f-8257-d4bbf1c4659f.png","caption":""},{"index":18,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/812ff3c9-c4c4-4332-8fb6-209c7ed99516.png","caption":""},{"index":19,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/%EB%AC%B4%EC%A0%9C267_20261129125817.png","caption":""},{"index":20,"url":"https://raw.githubusercontent.com/Moiede/0/refs/heads/main/%EB%AC%B4%EC%A0%9C277_20261201130848.pnghttps://raw.githubusercontent.com/Moiede/2/refs/heads/main/0c67b5e5-3602-452a-9dcb-e80349ea539a.png","caption":""},{"index":21,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/0c32775b-0435-40ce-9260-65c55ebcf149%20(1).png","caption":""},{"index":22,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/3b6db078-b038-43f1-939a-88e307ad3b83%20(1).png","caption":""},{"index":23,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/3b6db078-b038-43f1-939a-88e307ad3b83%20(2).png","caption":""},{"index":24,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/3b6db078-b038-43f1-939a-88e307ad3b83.png","caption":""},{"index":25,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/6edcd4e4-64d5-4e14-aab4-30f52d315ac7%20(1).png","caption":""},{"index":26,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/6edcd4e4-64d5-4e14-aab4-30f52d315ac7.pnghttps://raw.githubusercontent.com/Moiede/2/refs/heads/main/22b889be-6651-4d8b-b9e4-f5ef2ea7f1a9.png","caption":""},{"index":27,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/%EB%AC%B4%EC%A0%9C276_20261201122930.png","caption":""},{"index":28,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/%EB%AC%B4%EC%A0%9C275_20261201122714.png","caption":""},{"index":29,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/%EB%AC%B4%EC%A0%9C274_20261201122627.png","caption":""},{"index":30,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/%EB%AC%B4%EC%A0%9C237_20260510175702.png","caption":""},{"index":31,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/%EB%AC%B4%EC%A0%9C235_20260510154152.png","caption":""},{"index":32,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/80d7c214-6123-479c-80c4-36de9d532b6b%20(1).pnghttps://raw.githubusercontent.com/Moiede/2/refs/heads/main/f131359d-f804-4f45-8202-4f259239bf90.png","caption":""},{"index":33,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/f131359d-f804-4f45-8202-4f259239bf90%20(1).png","caption":""},{"index":34,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/d3e4e00d-7c4b-4767-aee2-40950f96d3f2.png","caption":""},{"index":35,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/b57f454b-98b4-4b57-bcd7-22a1c2dad062%20(1).png","caption":""},{"index":36,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/b28a09d5-d3bd-467c-a7cb-e160082816f5.png","caption":""},{"index":37,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/8e99b7d9-c4ff-42c6-a6f7-cb92dce0ba82.png","caption":""},{"index":38,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/80239939-ce45-4c64-8c13-54ba386a0323.pnghttps://raw.githubusercontent.com/Moiede/2/refs/heads/main/4484487a-894c-42a4-98d8-e8af124aca45.png","caption":""},{"index":39,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/1db1d6cd-092d-4801-a506-8c9569d157f8.png","caption":""},{"index":40,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/3162fba7-4102-4525-b958-fb2bbed7e59e.png","caption":""},{"index":41,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/151f797a-f45b-44b3-841d-411fb8cdb14d.pnghttps://raw.githubusercontent.com/Moiede/2/refs/heads/main/087743e1-c696-4c93-9acb-1dbf4e13e0fb%20(1).png","caption":""},{"index":42,"url":"https://raw.githubusercontent.com/Moiede/2/refs/heads/main/720b5404-339c-4480-a50e-7fbac4ec257e.png","caption":""},{"index":43,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/1796087983376.png","caption":""},{"index":44,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/1796088074194.png","caption":""},{"index":45,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/1796088111563.png","caption":""},{"index":46,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/1796088146361.png","caption":""},{"index":47,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/1796088250114.png","caption":""},{"index":48,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/%EB%AC%B4%EC%A0%9C269_20261201104851.png","caption":""},{"index":49,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/%EB%AC%B4%EC%A0%9C271_20261201114101.png","caption":""},{"index":50,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/72edcf85-0100-4811-8487-4fd665a684b9.png","caption":""},{"index":51,"url":"","caption":""},{"index":52,"url":"https://raw.githubusercontent.com/Moiede/3/refs/heads/main/%EB%AC%B4%EC%A0%9C272_20261201114252.png","caption":""},{"index":53,"url":"","caption":""},{"index":54,"url":"","caption":""},{"index":55,"url":"","caption":""},{"index":56,"url":"","caption":""},{"index":57,"url":"","caption":""},{"index":58,"url":"","caption":""}];
+        const filled = slots.filter(s => s.url && s.url.trim() !== "");
+        let curIdx = 0;
+        const grid = document.getElementById('grid');
+        grid.innerHTML = slots.map(s => {
+            if (!s.url) {
+                return '<div class="aspect-square bg-white rounded-2xl border border-dashed border-zinc-200 flex items-center justify-center text-xs text-zinc-300">#' + s.index + '</div>';
+            }
+            return '<div onclick="openLb(' + s.index + ')" class="relative aspect-square bg-zinc-100 rounded-2xl overflow-hidden border border-zinc-200 cursor-pointer shadow-sm">' +
+                '<img src="' + s.url + '" loading="lazy" class="w-full h-full object-cover">' +
+                '<div class="absolute top-2 left-2 px-2 py-0.5 bg-black/65 text-white text-[11px] font-bold rounded-full">#' + s.index + '</div>' +
+                (s.caption ? '<div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent text-white text-xs truncate">' + s.caption + '</div>' : '') +
+            '</div>';
+        }).join('');
+        function openLb(slotIdx) {
+            const pos = filled.findIndex(s => s.index === slotIdx);
+            if (pos === -1) return;
+            curIdx = pos;
+            updateLb();
+            document.getElementById('lb').classList.remove('hidden');
+        }
+        function closeLb() { document.getElementById('lb').classList.add('hidden'); }
+        function navLb(dir) {
+            if (!filled.length) return;
+            curIdx = (curIdx + dir + filled.length) % filled.length;
+            updateLb();
+        }
+        function updateLb() {
+            const item = filled[curIdx];
+            document.getElementById('lb-img').src = item.url;
+            document.getElementById('lb-cnt').textContent = '#' + item.index + ' / 58';
+            document.getElementById('lb-cap').textContent = item.caption || ('이미지 #' + item.index);
+        }
+    </script>
+</body>
+</html>
